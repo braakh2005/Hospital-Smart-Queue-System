@@ -6,8 +6,9 @@ require('dotenv').config();
 const db = require('./config/db');
 const authRoutes = require('./routes/auth.routes');
 const verifyToken = require('./middleware/auth.middleware');
-
+const departmentRoutes = require('./routes/department.routes');
 const app = express();
+
 
 app.use(cors());
 app.use(express.json());
@@ -54,6 +55,8 @@ app.get('/api/auth/me', verifyToken, (req, res) => {
 });
 
 const PORT = process.env.PORT || 3000;
+
+app.use('/api/departments', departmentRoutes);
 
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
